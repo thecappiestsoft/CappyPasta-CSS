@@ -194,6 +194,18 @@ function RUNNER(cfg) {
   const q = s => { try { return D.querySelector(s); } catch (e) { return null; } };
   const qa = s => { try { return [...D.querySelectorAll(s)]; } catch (e) { return []; } };
   const nrm = s => String(s == null ? '' : s).replace(/\r/g, '').replace(/ /g, ' ').split('\n').map(l => l.replace(/\t/g, ' | ').replace(/[ ]+/g, ' ').replace(/^ \| | \| $/g, '').trim()).filter(Boolean).join('\n');
+  // gdy dokument w iframe nie ma fokusu (headless / karta w tle), :focus nie pasuje – kopiujemy reguły :focus na atrybut
+  const fakeFocus = el => {
+    try {
+      if (el.matches(':focus')) return;
+      D.querySelectorAll('[data-kw-foc],[data-kw-focw]').forEach(x => { x.removeAttribute('data-kw-foc'); x.removeAttribute('data-kw-focw'); });
+      el.setAttribute('data-kw-foc', ''); for (let a = el; a && a.nodeType === 1; a = a.parentElement) a.setAttribute('data-kw-focw', '');
+      if (D.getElementById('__kwfoc')) return;
+      const out = [], walk = rules => { for (const r of rules) { if (r.cssRules && !r.selectorText) { if (r.media) { const inner = []; const sv = out.length; walk(r.cssRules); const add = out.splice(sv); if (add.length) out.push('@media ' + r.media.mediaText + '{' + add.join('') + '}'); } else walk(r.cssRules); } else if (r.selectorText && /:focus/.test(r.selectorText)) out.push(r.selectorText.replace(/:focus-within/g, '[data-kw-focw]').replace(/:focus(-visible)?/g, '[data-kw-foc]') + '{' + r.style.cssText + '}'); } };
+      for (const sh of D.styleSheets) { try { walk(sh.cssRules); } catch (e) { } }
+      if (out.length) { const st = D.createElement('style'); st.id = '__kwfoc'; st.textContent = out.join('\n'); (D.head || D.documentElement).appendChild(st); }
+    } catch (e) { }
+  };
   const fire = (el, type, o) => { const E = /^key/.test(type) ? KeyboardEvent : /^(mouse|click|dblclick)/.test(type) ? MouseEvent : /^(input|change|submit|focus|blur)$/.test(type) ? Event : Event; el.dispatchEvent(new E(type, Object.assign({ bubbles: type !== 'focus' && type !== 'blur' && type !== 'mouseenter' && type !== 'mouseleave', cancelable: true }, o || {}))); };
   async function step(s) {
     const [k] = Object.keys(s); const v = s[k];
@@ -204,7 +216,7 @@ function RUNNER(cfg) {
       case 'dblclick': if (!el) return miss(v); fire(el, 'dblclick'); break;
       case 'hover': if (!el) return miss(v); fire(el, 'mouseover'); fire(el, 'mouseenter'); break;
       case 'leave': if (!el) return miss(v); fire(el, 'mouseout'); fire(el, 'mouseleave'); break;
-      case 'focus': if (!el) return miss(v); el.focus(); fire(el, 'focus'); fire(el, 'focusin'); break;
+      case 'focus': if (!el) return miss(v); el.focus(); fire(el, 'focus'); fire(el, 'focusin'); fakeFocus(el); break;
       case 'blur': if (!el) return miss(v); el.blur(); fire(el, 'blur'); fire(el, 'focusout'); break;
       case 'type': if (!el) return miss(v[0]); el.focus && el.focus(); el.value = v[1]; fire(el, 'input'); fire(el, 'change'); break;
       case 'select': if (!el) return miss(v[0]); el.value = v[1]; fire(el, 'input'); fire(el, 'change'); break;
