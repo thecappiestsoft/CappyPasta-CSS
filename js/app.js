@@ -957,7 +957,7 @@ async function encodeProgress(obj) {
   return `${PFX}.${fl}.${sum}.${b64e(xorb(bytes))}`;
 }
 async function decodeProgress(text) {
-  const m = (text || '').replace(/\s+/g, '').match(/KAPIDROID1\.([pz])\.([0-9a-f]{8})\.([A-Za-z0-9_-]+)/); if (!m) throw new Error('fmt');
+  const m = (text || '').replace(/\s+/g, '').match(new RegExp(PFX + '\\.([pz])\\.([0-9a-f]{8})\\.([A-Za-z0-9_-]+)')); if (!m) throw new Error('fmt');
   let bytes = xorb(b64d(m[3])); if (m[1] === 'z') bytes = await zip(bytes, 'd');
   const json = new TextDecoder().decode(bytes); if (fnv(SALT + json) !== m[2]) throw new Error('sum');
   const o = JSON.parse(json); if (o.app !== APPCFG.app) throw new Error('app'); if (!COURSE_IDS.includes(o.course)) o.course = COURSE_IDS[0]; return o;
@@ -972,7 +972,7 @@ async function saveFile(filename, data, mime = 'text/plain') {
   setTimeout(() => URL.revokeObjectURL(url), 2000);
 }
 (async () => { try { if (window.claude && claude.use) DL = await claude.use('downloads'); } catch (e) { DL = null; } })();
-function fileName() { return `kapipasta-bazy-danych-${(S.name || 'uczen').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\w-]+/g, '_')}${S.cls ? '-' + S.cls.replace(/[^\w-]+/g, '') : ''}-${todayStr()}.txt`; }
+function fileName() { return `kapipasta-css-${(S.name || 'uczen').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\w-]+/g, '_')}${S.cls ? '-' + S.cls.replace(/[^\w-]+/g, '') : ''}-${todayStr()}.txt`; }
 async function progressModal() {
   const code = await encodeProgress(payload());
   const fileTxt = `# KapiPasta - ${tr('appShort')} (${CINFO[S.course].name}) – ${S.lang === 'en' ? 'student progress (encoded file, do not edit)' : 'postęp ucznia (plik zakodowany, nie edytuj)'}\n# ${S.name}${S.cls ? ' / ' + S.cls : ''} · ${new Date().toLocaleString()}\n${code.match(/.{1,76}/g).join('\n')}\n`;
