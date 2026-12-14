@@ -1,5 +1,7 @@
 # KapiPasta - CSS
 
+🌐 **Opis, zrzuty ekranu i wskazówki dla nauczycieli:** [KapiPasta – CSS na CappySoft.pl](https://cappysoft.pl/2026/12/11/kapipasta-css/)
+
 Dwa kursy w jednej aplikacji z kapibarą Kapi: **CSS** (pisanie wyglądu stron od pierwszego koloru do arkusza egzaminacyjnego) i **Bootstrap 5** (siatka, klasy narzędziowe i komponenty). Kurs wybiera się na stronie startowej. Style działają w przeglądarce, w prawdziwym silniku Chrome/Firefox/Edge. Podgląd pokazuje stronę na szerokości telefonu, tabletu i komputera.
 
 Materiał obejmuje **podstawy i rozszerzenie do egzaminu zawodowego INF.03** (projektowanie stron internetowych):
