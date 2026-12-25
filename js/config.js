@@ -1,4 +1,4 @@
-/* ===== KapiPasta - CSS: ustawienia aplikacji (reszta kodu jest wspólna dla kursów stron WWW) ===== */
+/* ===== CappyPasta - CSS: ustawienia aplikacji (reszta kodu jest wspólna dla kursów stron WWW) ===== */
 window.APPCFG = {
   app: 'kapicss', ls: 'kapicss-v1', lst: 'kapicss-teacher-v1', pfx: 'KAPICSS1', short: 'CSS',
   courses: {

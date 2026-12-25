@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Weryfikacja treści KapiPasta (strony WWW) w Chrome bez okna (Playwright).
+"""Weryfikacja treści CappyPasta (strony WWW) w Chrome bez okna (Playwright).
 Użycie: verify.py jobs.json results.json – uruchamia każdą stronę z jobs.json w ramce (tools/verify.html) i zapisuje wyniki sond."""
 import asyncio, json, sys, os, threading, http.server, socketserver, functools
 from playwright.async_api import async_playwright

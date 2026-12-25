@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* ===== KapiPasta – kursy stron WWW: budowanie kursu =====
+/* ===== CappyPasta – kursy stron WWW: budowanie kursu =====
    1) wczytuje js/config.js i treść: content/_common.js + content/NN_*.js (jeden kurs) albo content/<kurs>/NN_*.js (kilka kursów),
    2) tworzy wersje PL i EN (teksty T(), «pl|en», słownik DICT, fragmenty ⟦…⟧ i luki __{…}__),
    3) sprawdza wszystko w prawdziwej przeglądarce (tools/verify.py → Chrome bez okna → tools/verify.html, js/web/kweb.js):

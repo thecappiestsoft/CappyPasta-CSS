@@ -1,4 +1,4 @@
-/* ===== KapiPasta – kursy stron WWW: lekcje, zadania, podgląd strony, plac zabaw =====
+/* ===== CappyPasta – kursy stron WWW: lekcje, zadania, podgląd strony, plac zabaw =====
    Nadpisuje ogólne widoki z js/app.js. Strony działają w ramce <iframe sandbox> (js/web/kweb.js),
    sprawdzanie zadań porównuje wyniki sond z wzorcem (te same funkcje co w tools/verify.html). */
 const COURSE_LANG = () => CINFO[S.course].lang || 'html';
@@ -350,4 +350,4 @@ document.addEventListener('click', async e => {
     case 'revealfill': { reveal(t); A.vals = (sec(t).sol || []).slice(); A.res = null; renderMain(); return; }
   }
 }, true);
-window.ENG = window.ENG || {}; COURSE_IDS.forEach(c => { ENG[c] = { label: 'Chrome · KapiWeb', state: 'ready', onState() { return () => { }; } }; });
+window.ENG = window.ENG || {}; COURSE_IDS.forEach(c => { ENG[c] = { label: 'Chrome · CappyWeb', state: 'ready', onState() { return () => { }; } }; });

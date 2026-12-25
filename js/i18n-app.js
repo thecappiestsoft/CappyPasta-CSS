@@ -1,4 +1,4 @@
-/* ===== KapiPasta - CSS: teksty tej aplikacji (przygody, wstęp, wskazówki) ===== */
+/* ===== CappyPasta - CSS: teksty tej aplikacji (przygody, wstęp, wskazówki) ===== */
 Object.assign(WORDS, {
   pszczelarz: { pl: { ch: 'Ul', les: 'Plaster', lv: ['Larwa', 'Robotnica', 'Zbieraczka', 'Strażniczka', 'Pszczelarz', 'Mistrz pasieki', 'Hodowca matek', 'Opiekun barci', 'Królowa ula', 'Złoty Plaster CSS'] },
                 en: { ch: 'Hive', les: 'Comb', lv: ['Larva', 'Worker bee', 'Forager', 'Guard bee', 'Beekeeper', 'Apiary master', 'Queen breeder', 'Tree-hive keeper', 'Queen of the hive', 'Golden Comb of CSS'] } },
@@ -14,7 +14,7 @@ Object.assign(UI.pl, {
   th_pszczelarz: 'Pszczelarz', th_pszczelarzd: 'Pasieka Kapi – plastry miodu, ule w rzędach, etykiety słoików i sklep z miodem',
   th_zeglarz: 'Żeglarz', th_zeglarzd: 'Port Kapi – flagi sygnałowe, mapy rejsów, dziennik pokładowy i strona klubu żeglarskiego',
   th_animator: 'Animator', th_animatord: 'Studio Kapi – klatki filmu, plansze postaci, ruch i przejścia na scenie',
-  badCode: 'To nie jest poprawny plik postępu KapiPasta - CSS albo został zmieniony.',
+  badCode: 'To nie jest poprawny plik postępu CappyPasta - CSS albo został zmieniony.',
   sandboxD: 'Własna strona HTML ze stylami CSS (i Bootstrapem)',
   tips: ['Selektor klasy zaczyna się kropką, a id – krzyżykiem.', 'Każda deklaracja kończy się średnikiem.', 'Gdy styl nie działa, sprawdź w narzędziach (F12), czy reguła nie jest nadpisana.', 'margin to odstęp na zewnątrz, padding – wewnątrz ramki.', 'box-sizing: border-box ułatwia liczenie szerokości.', 'display: flex na rodzicu układa dzieci w rzędzie.', 'Kolory zapisuj jako #rrggbb, rgb() albo nazwą.', 'Jednostki rem skalują się z rozmiarem czcionki.', 'Media query zaczynaj od wersji na telefon (mobile first).', 'W Bootstrapie wiersz .row dzielimy na 12 kolumn.'],
 });
@@ -25,7 +25,7 @@ Object.assign(UI.en, {
   th_pszczelarz: 'Beekeeper', th_pszczelarzd: 'Kapi’s apiary – honeycombs, rows of hives, jar labels and a honey shop',
   th_zeglarz: 'Sailor', th_zeglarzd: 'Kapi’s harbour – signal flags, voyage maps, a logbook and a sailing club site',
   th_animator: 'Animator', th_animatord: 'Kapi’s studio – film frames, character sheets, motion and transitions on stage',
-  badCode: 'This is not a valid KapiPasta - CSS progress file or it has been changed.',
+  badCode: 'This is not a valid CappyPasta - CSS progress file or it has been changed.',
   sandboxD: 'Your own HTML page with CSS (and Bootstrap)',
   tips: ['A class selector starts with a dot, an id with a hash.', 'Every declaration ends with a semicolon.', 'If a style does not work, check in DevTools (F12) whether it is overridden.', 'margin is space outside, padding – inside the border.', 'box-sizing: border-box makes widths easier.', 'display: flex on the parent lines up the children.', 'Write colours as #rrggbb, rgb() or a name.', 'rem units scale with the font size.', 'Start media queries from the phone version (mobile first).', 'In Bootstrap a .row has 12 columns.'],
 });

@@ -1,4 +1,4 @@
-/* ===== KapiWeb – uruchamianie stron (HTML, CSS, JavaScript) w prawdziwej przeglądarce =====
+/* ===== CappyWeb – uruchamianie stron (HTML, CSS, JavaScript) w prawdziwej przeglądarce =====
    Strona ucznia działa w ramce <iframe sandbox> bez dostępu do aplikacji (osobne „pochodzenie”).
    Do ramki wstrzykujemy dwa skrypty:
    - HOOK (na początku <head>): przechwytuje console, błędy, alert/prompt/confirm, formularze, linki,

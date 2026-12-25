@@ -1,6 +1,6 @@
-# KapiPasta - CSS
+# CappyPasta - CSS
 
-🌐 **Opis, zrzuty ekranu i wskazówki dla nauczycieli:** [KapiPasta – CSS na CappySoft.pl](https://cappysoft.pl/2026/12/11/kapipasta-css/)
+🌐 **Opis, zrzuty ekranu i wskazówki dla nauczycieli:** [CappyPasta – CSS na CappySoft.pl](https://cappysoft.pl/2026/12/11/kapipasta-css/)
 
 Dwa kursy w jednej aplikacji z kapibarą Kapi: **CSS** (pisanie wyglądu stron od pierwszego koloru do arkusza egzaminacyjnego) i **Bootstrap 5** (siatka, klasy narzędziowe i komponenty). Kurs wybiera się na stronie startowej. Style działają w przeglądarce, w prawdziwym silniku Chrome/Firefox/Edge. Podgląd pokazuje stronę na szerokości telefonu, tabletu i komputera.
 
@@ -51,7 +51,7 @@ Materiał obejmuje **podstawy i rozszerzenie do egzaminu zawodowego INF.03** (pr
   - pisanie stylów i stron.
 
   Rozwiązanie jest sprawdzane przez uruchomienie strony i porównanie z wzorcem: stylów obliczonych przez przeglądarkę, reguł arkusza (także dla `:hover`), pseudoelementów, układu bloków na kilku szerokościach ekranu, widoczności elementów i zachowania komponentów po kliknięciach.
-- **KapiWeb** – uruchamianie stron w odizolowanej ramce (`iframe sandbox`). Bootstrap 5.3.3 jest dołączony lokalnie (licencja MIT, `vendor/BOOTSTRAP-LICENSE`): adres CDN w kodzie ucznia jest zamieniany na kopię lokalną, więc podgląd działa bez internetu.
+- **CappyWeb** – uruchamianie stron w odizolowanej ramce (`iframe sandbox`). Bootstrap 5.3.3 jest dołączony lokalnie (licencja MIT, `vendor/BOOTSTRAP-LICENSE`): adres CDN w kodzie ucznia jest zamieniany na kopię lokalną, więc podgląd działa bez internetu.
 - **Plac zabaw**: własna strona z plikami `index.html`, `style.css`, `script.js` i dowolnymi dodatkowymi.
 - **Trzy przygody:** Pszczelarz, Żeglarz, Animator. Do tego:
   - postęp i odznaki,
@@ -68,7 +68,7 @@ python3 -m http.server 8000
 # http://localhost:8000
 ```
 
-Jest też wersja w jednym pliku: `node tools/bundle.js` tworzy `dist/kapipasta-css.html`.
+Jest też wersja w jednym pliku: `node tools/bundle.js` tworzy `dist/cappypasta-css.html`.
 
 ## Budowanie treści
 
@@ -93,7 +93,7 @@ Wymagania buildu: Node.js 18+, Python 3 z pakietem `playwright` i przeglądarką
 
 ## Struktura
 
-- `js/web/kweb.js` – KapiWeb: uruchamianie stron, sondy, walidator HTML
+- `js/web/kweb.js` – CappyWeb: uruchamianie stron, sondy, walidator HTML
 - `js/web/vendor.js` – lokalna kopia Bootstrapa 5.3.3
 - `js/webui.js` – widoki lekcji, zadań, podglądu i placu zabaw
 - `js/config.js` – ustawienia aplikacji (kursy, przygody, efekty kształcenia)
