@@ -7,7 +7,9 @@
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
 const read = rel => fs.readFileSync(path.join(ROOT, rel), 'utf8');
-const inline = f => '<script>\n' + read(f).replace(/<\/script/gi, '<\\/script') + '\n</script>';
+// Kod wstawiany do <script>: </script zamknąłby znacznik, a <!-- z późniejszym <script sprawia, że parser HTML
+// pomija najbliższe </script> (stan "script data double escaped"). W napisach JS <\/ i <\! znaczą to samo co </ i <!
+const inline = f => '<script>\n' + read(f).replace(/<\/script/gi, '<\\/script').replace(/<!--/g, '<\\!--') + '\n</script>';
 let html = read('index.html');
 html = html.replace(/<link rel="stylesheet" href="(?!https?:)([^"?]+)(?:\?[^"]*)?">/g, (_, f) => '<style>\n' + read(f) + '\n</style>');
 html = html.replace(/<script src="(?!https?:)([^"?]+)(?:\?[^"]*)?"><\/script>/g, (_, f) => inline(f));
