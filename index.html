@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CappyPasta - CSS</title>
+  <meta name="cappy-a11y" content="v1">
   <meta name="description" content="CappyPasta - CSS: kurs CSS i Bootstrap od podstaw do egzaminu INF.03 z kapibarą Kapi. Style działają w prawdziwej przeglądarce z podglądem na kilku szerokościach; zadania sprawdzane są przez uruchomienie.">
   <link rel="icon" href="icon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,8 +13,12 @@
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/web.css">
   <link rel="stylesheet" href="css/ui2.css?v=202612111500">
+  <link rel="stylesheet" href="css/cappy-a11y.css">
 </head>
 <body class="light ide-pma">
+  <a class="skip-link" href="#main">Przejdź do treści</a>
+  <div id="a11y-polite" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+  <div id="a11y-alert" class="sr-only" role="alert"></div>
   <div id="app"></div>
 
   <!-- ustawienia tej aplikacji (kurs, przygody, efekty kształcenia) -->
@@ -36,5 +41,7 @@
   <!-- panel nauczyciela -->
   <script src="js/teacher.js"></script>
   <script src="js/ui2.js?v=202612111500"></script>
+  <!-- dostępność (WCAG 2.2 AA) -->
+  <script src="js/cappy-a11y.js"></script>
 </body>
 </html>
