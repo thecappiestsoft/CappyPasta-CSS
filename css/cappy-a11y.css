@@ -81,3 +81,6 @@ button, [role=button]:not(.ln):not(.tprog i) { min-height: 24px; } button:not(.t
 .tlamp, .aaa-s, .bva-pt, .ccard2.soon { opacity: 1; }
 .fi.html { background: #b83a17 !important; } .ide-vscode .fi.html { background: none !important; } .light .pm-m { color: #b43a0c !important; } .dbv summary { color: var(--ok) !important; }
 [role=treeitem] { min-height: 24px; }
+
+/* podgląd strony słowami */
+.pv-slowa { margin: 6px 0; padding: 0 10px 0 28px; max-height: 260px; overflow: auto; font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; }
