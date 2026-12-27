@@ -183,6 +183,44 @@ function HOOK(cfg) {
     const href = a.getAttribute('href'); if (!href || href[0] === '#') return;
     ev.preventDefault(); NAV.push(href); send({ type: 'nav', href, target: a.getAttribute('target') || '' });
   });
+  /* podgląd słowami: co widać na stronie, gdzie leży i w jakich kolorach (dla czytnika ekranu) */
+  if (!cfg.check) W.addEventListener('message', ev => {
+    if (ev.source !== P || !ev.data || !ev.data.kwOpis) return; const en = ev.data.en, T = (p, e) => (en ? e : p), D = W.document;
+    const rgb = c => { const m = String(c).match(/[\d.]+/g); return m ? m.map(Number) : [0, 0, 0, 0]; };
+    const kol = c => { const [r, g, b] = rgb(c), mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 510, d = mx - mn;
+      if (l > .96) return T('biały', 'white'); if (l < .08) return T('czarny', 'black');
+      const s = d / 255 / (1 - Math.abs(2 * l - 1) || 1), j = l > .78 ? T('jasno', 'light ') : l < .3 ? T('ciemno', 'dark ') : '';
+      if (s < .13) return j + T('szary', 'grey');
+      const h = (mx === r ? ((g - b) / d + 6) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4) * 60;
+      if (h >= 15 && h < 45 && l < .42) return T('brązowy', 'brown');
+      return j + [[15, 'czerwony', 'red'], [42, 'pomarańczowy', 'orange'], [68, 'żółty', 'yellow'], [160, 'zielony', 'green'], [195, 'turkusowy', 'teal'], [255, 'niebieski', 'blue'], [290, 'fioletowy', 'purple'], [345, 'różowy', 'pink'], [361, 'czerwony', 'red']].find(x => h < x[0])[en ? 2 : 1]; };
+    const tlo = e => { for (let a = e; a; a = a.parentElement) { const c = getComputedStyle(a); if (c.backgroundImage !== 'none') return /gradient/.test(c.backgroundImage) ? T('gradient', 'gradient') : T('obrazek', 'picture'); const q = rgb(c.backgroundColor); if (q.length < 4 || q[3] > .1) return kol(c.backgroundColor); } return T('biały', 'white'); };
+    const wlTlo = c => { const q = rgb(c.backgroundColor); return c.backgroundImage !== 'none' || q.length < 4 || q[3] > .1; };
+    const ramka = c => parseFloat(c.borderTopWidth) > 0 && c.borderTopStyle !== 'none' || parseFloat(c.borderLeftWidth) > 0 && c.borderLeftStyle !== 'none' || parseFloat(c.borderBottomWidth) > 0 && c.borderBottomStyle !== 'none';
+    const wid = e => { const r = e.getBoundingClientRect(), c = getComputedStyle(e); return r.width > 1 && r.height > 1 && c.visibility !== 'hidden' && +c.opacity > .02; };
+    const NZ = { h1: ['nagłówek', 'heading'], p: ['akapit', 'paragraph'], a: ['odnośnik', 'link'], button: ['przycisk', 'button'], img: ['obrazek', 'picture'], input: ['pole', 'field'], select: ['lista wyboru', 'select'], textarea: ['pole', 'field'], li: ['punkt listy', 'list item'], td: ['komórka', 'cell'], th: ['nagłówek tabeli', 'table header'], table: ['tabela', 'table'], ul: ['lista', 'list'], ol: ['lista', 'list'], nav: ['nawigacja', 'navigation'] };
+    const o = [], W0 = D.documentElement.clientWidth; let ile = 0;
+    for (const e of D.body ? D.body.querySelectorAll('*') : []) {
+      if (/^(SCRIPT|STYLE|BR|OPTION|SOURCE|LINK|META)$/.test(e.tagName) || !wid(e)) continue;
+      const c = getComputedStyle(e), t = [...e.childNodes].filter(n => n.nodeType === 3).map(n => n.data).join(' ').replace(/\s+/g, ' ').trim(), g = e.tagName.toLowerCase(), k = [...e.children].filter(wid), sam = /^(img|input|select|textarea|hr|video|audio|svg|canvas|iframe)$/.test(g), uklad = /flex|grid/.test(c.display) && k.length > 1;
+      if (!t && !sam && !wlTlo(c) && !ramka(c) && !uklad) continue;
+      if (c.display === 'inline' && !sam && g !== 'a' && !wlTlo(c)) continue;
+      if (++ile > 40) continue;
+      const r = e.getBoundingClientRect(), z = [];
+      const n = NZ[/^h[1-6]$/.test(g) ? 'h1' : g]; const tx = (g === 'img' ? e.alt : sam ? e.value || e.placeholder || '' : (t ? e.textContent : '')).replace(/\s+/g, ' ').trim();
+      z.push(`${n ? T(n[0], n[1]) : T('pudełko', 'box')} <${g}${e.id ? '#' + e.id : typeof e.className === 'string' && e.className.trim() ? '.' + e.className.trim().split(/\s+/)[0] : ''}>${tx ? ` „${tx.slice(0, 50)}${tx.length > 50 ? '…' : ''}”` : ''}`);
+      if (uklad) { const q = a => new Set(a.map(v => Math.round(v / 4))).size, kk = k.map(x => x.getBoundingClientRect()); z.push(`${T('układ', 'layout')} ${/grid/.test(c.display) ? 'grid' : 'flex'}: ${T('elementów', 'items')} ${k.length}, ${T('kolumn', 'columns')} ${q(kk.map(x => x.left))}, ${T('wierszy', 'rows')} ${q(kk.map(x => x.top + (/flex/.test(c.display) && c.alignItems === 'center' ? x.height / 2 : 0)))}`); }
+      z.push(T(`${Math.round(r.left)} px od lewej, ${Math.round(r.top + W.scrollY)} px od góry, szerokość ${Math.round(r.width)}, wysokość ${Math.round(r.height)}`, `${Math.round(r.left)} px from the left, ${Math.round(r.top + W.scrollY)} px from the top, width ${Math.round(r.width)}, height ${Math.round(r.height)}`));
+      if (g !== 'img') z.push(`${t ? `${T('tekst', 'text')} ${kol(c.color)}, ` : ''}${T('tło', 'background')} ${tlo(e)}`);
+      if (t) z.push(`${T('litery', 'letters')} ${Math.round(parseFloat(c.fontSize))} px${+c.fontWeight >= 600 ? T(', grube', ', bold') : ''}${c.fontStyle === 'italic' ? T(', pochyłe', ', italic') : ''}${c.textAlign === 'center' ? T(', na środku', ', centred') : /right|end/.test(c.textAlign) ? T(', do prawej', ', right-aligned') : ''}${/underline/.test(c.textDecorationLine) ? T(', podkreślone', ', underlined') : ''}`);
+      if (ramka(c)) z.push(`${T('ramka', 'border')} ${Math.round(Math.max(parseFloat(c.borderTopWidth), parseFloat(c.borderLeftWidth), parseFloat(c.borderBottomWidth)))} px`);
+      if (parseFloat(c.borderTopLeftRadius) > 0) z.push(T('zaokrąglone rogi', 'rounded corners')); if (c.boxShadow !== 'none') z.push(T('cień', 'shadow'));
+      if (c.transform !== 'none') z.push(T('przekształcone', 'transformed')); if (c.animationName !== 'none') z.push(`${T('animacja', 'animation')} ${c.animationName}`);
+      o.push(z.join('; ') + '.');
+    }
+    if (ile > 40) o.push(T(`Dalej jeszcze elementów: ${ile - 40}.`, `More items: ${ile - 40}.`));
+    send({ type: 'opis', w: o, sz: W0, tlo: tlo(D.body || D.documentElement) });
+  });
 }
 
 /* ---------- skrypt RUNNER (działa w ramce, po załadowaniu strony) ---------- */

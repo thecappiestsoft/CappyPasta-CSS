@@ -71,6 +71,7 @@ function pvBox(key, files, o = {}) {
 <div class="pv-stage" style="${P.w ? `max-width:${P.w}px` : ''}"><iframe class="pv-frame" id="pvf-${cssId(key)}" title="${esc(tr('pvTitle'))}" style="height:${o.height || 320}px"></iframe></div>
 <div class="pv-ev" id="pve-${cssId(key)}"></div>
 <details class="pv-con" data-con="1" ${o.conOpen ? 'open' : ''}><summary>🧰 ${tr('pvConsole')} <span class="muted" id="pvn-${cssId(key)}"></span></summary><pre id="pvc-${cssId(key)}"></pre></details>
+<details class="pv-con" data-opis="${esc(key)}"><summary>📝 ${PL() ? 'Podgląd słowami' : 'Preview in words'}</summary><ul class="pv-slowa" tabindex="0" id="pvs-${cssId(key)}"></ul></details>
 ${valid ? `<details class="pv-val" ${errs.length ? 'open' : ''}><summary>${errs.length ? '⚠️' : '✅'} ${tr('pvValid')}: ${errs.length ? errs.length : 'OK'}</summary>${errs.length ? `<ol class="verrs">${errs.map(e => `<li><b>${PL() ? 'linia' : 'line'} ${e.line}:</b> ${esc(e.msg)}</li>`).join('')}</ol>` : `<div class="muted">${tr('pvValidOk')}</div>`}</details>` : ''}</div>`;
 }
 function mountPreviews() {
@@ -92,6 +93,7 @@ function paintPv(key) {
 window.addEventListener('message', e => {
   const m = e.data; if (!m || !m.kw || !KW2PV[m.kw]) return; const key = KW2PV[m.kw]; const P = PV[key]; if (!P) return;
   if (m.type === 'log') { P.log.push(m.e); if (P.log.length > 300) P.log.shift(); }
+  else if (m.type === 'opis') { const u = document.getElementById('pvs-' + cssId(key)); if (u) u.innerHTML = [(PL() ? `Strona ma ${m.sz} px szerokości. Tło: ${m.tlo}. Elementów: ` : `The page is ${m.sz} px wide. Background: ${m.tlo}. Items: `) + m.w.length + '.', ...m.w].map(x => `<li>${esc(x)}</li>`).join(''); return; }
   else if (m.type === 'clear') P.log = [];
   else if (m.type === 'submit') { const r = m.rec; P.events.push(`📨 ${tr('pvSubmit')}: <code>${esc(r.method)} ${esc(r.action || (PL() ? '(ta strona)' : '(this page)'))}</code>${r.data.length ? '<table class="pv-fd">' + r.data.map(([k, v]) => `<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join('') + '</table>' : ` <span class="muted">${PL() ? '(brak pól z atrybutem name)' : '(no fields with a name)'}</span>`}`); }
   else if (m.type === 'nav') {
@@ -102,7 +104,7 @@ window.addEventListener('message', e => {
   }
   paintPv(key);
 });
-document.addEventListener('toggle', e => { const d = e.target; if (d && d.dataset && d.dataset.con && d.open) { S.conViews = (S.conViews || 0) + 1; checkBadges(); saveSoon(); } }, true);
+document.addEventListener('toggle', e => { const d = e.target; if (d && d.dataset && d.dataset.opis !== undefined && d.open) { const f = document.getElementById('pvf-' + cssId(d.dataset.opis)); if (f && f.contentWindow) f.contentWindow.postMessage({ kwOpis: 1, en: !PL() }, '*'); } if (d && d.dataset && d.dataset.con && d.open) { S.conViews = (S.conViews || 0) + 1; checkBadges(); saveSoon(); } }, true);
 const _afterRender0 = afterRender;
 afterRender = function () { _afterRender0(); mountPreviews(); };
 
