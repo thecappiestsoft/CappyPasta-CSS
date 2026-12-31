@@ -99,6 +99,12 @@ Wymagania buildu: Node.js 18+, Python 3 z pakietem `playwright` i przeglądarką
 - `js/config.js` – ustawienia aplikacji (kursy, przygody, efekty kształcenia)
 - `content/` – treść kursów, `tools/` – build, weryfikacja i bundle
 
+## Program na Windows, macOS i Linux
+
+Gotowe wersje, które działają bez internetu i przeglądarki, są w [wydaniach](https://github.com/thecappiestsoft/CappyPasta-CSS/releases/latest). Nie mają płatnego podpisu, więc przy pierwszym uruchomieniu system pokaże ostrzeżenie.
+
+Buduje je GitHub Actions z folderu [`desktop/`](desktop): podnieś wersję w `desktop/package.json`, scal zmianę i dodaj tag z tym samym numerem, np. `v1.0.1`. Paczki trafią do szkicu wydania.
+
 ## Licencja
 
 MIT – zobacz plik [LICENSE](LICENSE). Bootstrap © The Bootstrap Authors, licencja MIT.
