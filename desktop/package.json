@@ -1,7 +1,7 @@
 {
   "name": "cappypasta-css",
   "productName": "CappyPasta-CSS",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "CSS i Bootstrap 5 w przeglądarce: selektory, Flexbox, Grid, @media i komponenty. Ponad 730 zadań pod INF.03. Za darmo, bez logowania.",
   "main": "main.js",
